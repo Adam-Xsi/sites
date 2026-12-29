@@ -386,7 +386,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches||Q.has('rm');
 const B=document.body;
 const VIEWS=['home','scaling','work','about','contact'];
 const NAMES={home:'',scaling:'Scaling',work:'Work',about:'About',contact:'Contact'};
-const ASK={home:['Back to the start','Home'],scaling:['How does AI scale?','Scaling'],work:['What have you built?','Work'],about:['What do you study?','About'],contact:['How can I reach you?','Contact']};
+const ASK={home:['Back to the start','Home'],scaling:['How do models scale?','Scaling'],work:['What have you built?','Work'],about:['What do you study?','About'],contact:['How can I reach you?','Contact']};
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
 
 /* models */
@@ -496,14 +496,14 @@ const INT=[
  [/scal|chinchilla|compute|flop|loss|parameter|token|масштаб|вычисл/,()=>['scaling','More training compute lowers prediction loss in a predictable way, with diminishing returns. Move the slider to see the best split between model size and data.']],
  [/project|built|build|work|simulat|process|semicon|chip|etch|wafer|code|repo|проект|работ/,()=>['work','Process Simulator models etching and deposition in chip manufacturing. Try "temperature 780" or "pressure 150" here, or use the sliders.']],
  [/contact|reach|email|mail|message|touch|twitter|github|steam|social|связ|контакт/,()=>['contact','X is the best place for a message. My code is on GitHub, and there is a Steam profile for games.']],
- [/agent|агент/,()=>{setField(1);return ['about','I am interested in AI agents: software that observes a situation, chooses an action and carries it out with tools.']}],
+ [/agent|агент/,()=>{setField(1);return ['about','I am interested in agents: software that observes a situation, chooses an action and carries it out with tools.']}],
  [/physic|физик/,()=>{setField(2);return ['about','Physics interests me because it sets the limits on computation, energy use and materials.']}],
  [/engineer|инженер/,()=>{setField(3);return ['about','For me, engineering means turning a model into working code that other people can run and check.']}],
  [/future|science|будущ|наук/,()=>{setField(4);return ['about','I follow how new technology changes industry and daily life over decades.']}],
  [/name|kanji|玄武|meaning/,()=>['about','玄武 is the guardian of the northern sky in East Asian astronomy, represented by seven lunar mansions.']],
  [/about|who|you|study|learn|interest|superintell|\bsi\b|кто|изуча|о себе/,()=>['about','I study superintelligence independently and learn in public by building small models. Each arm of the galaxy stands for one field of interest.']],
  [/home|back|start|главн|назад|домой/,()=>['home','Back at the start.']],
- [/help|what can|\?$/,()=>[null,'This guide uses prepared answers, not a live AI model. Try "how does AI scale", "1e24 FLOP", "temperature 750" or "contact".']],
+ [/help|what can|\?$/,()=>[null,'This guide uses prepared answers, not a live language model. Try "how do models scale", "1e24 FLOP", "temperature 750" or "contact".']],
 ];
 function route(raw){const q=raw.toLowerCase().trim();
  const m=q.match(/(\d(?:\.\d+)?)?\s*(?:e\+?|\^\s*|x\s*10\^?|\*\s*10\^?|×\s*10\^?)(\d{2})\b/);
@@ -512,7 +512,7 @@ function route(raw){const q=raw.toLowerCase().trim();
  const n=num(q);
  if(n!==null){if(/temp|kelvin|\d\s*k\b|темп/.test(q))return setM('T',n,'Temperature','K');if(/press|\d\s*pa\b|давл/.test(q))return setM('P',n,'Pressure','Pa');if(/flow|gas|sccm|поток/.test(q))return setM('F',n,'Gas flow','sccm');if(/time|\d\s*s(ec)?\b|врем/.test(q))return setM('S',n,'Time','s')}
  for(const [re,f] of INT)if(re.test(q))return f();
- return [null,'I do not have a prepared answer for that. This guide is not a live AI model. Try asking about scaling, projects, my interests or contact.']}
+ return [null,'I do not have a prepared answer for that. This guide is not a live language model. Try asking about scaling, projects, my interests or contact.']}
 function ask(q){q=q.trim();if(!q)return;const [v,a]=route(q);if(v&&v!==st.view)show(v);say(q,a)}
 $('#ask').onsubmit=e=>{e.preventDefault();const i=$('#q');ask(i.value);i.value='';if(narrow())i.blur()};
 $('#q').placeholder=innerWidth<520?'Ask a question':'Ask about scaling, projects or contact';
