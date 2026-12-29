@@ -385,7 +385,8 @@ function show(v,first){if(!VIEWS.includes(v))v='index';if(v===view&&!first)retur
  if(!desk.matches)scrollTo(0,0);
  if(G){G.go(v,first||RM);if(RM)G.snap()}
  layout(first);sync();if(!first&&!CAP)$('#h-'+v).focus({preventScroll:true});animateUI()}
-addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(VIEWS.includes(v)){endIntro();show(v)}});
+document.querySelector('.skip').addEventListener('click',function(e){e.preventDefault();var t=document.querySelector(this.getAttribute('href'));if(!t.hasAttribute('tabindex'))t.tabIndex=-1;t.focus()});
+addEventListener('hashchange',()=>{const v=location.hash.slice(1)||'index';if(VIEWS.includes(v)){endIntro();show(v)}});
 function endIntro(){if(!intro)return;intro=false;if(G)G.S.intro=Math.max(G.S.intro,10);$('#skipintro').hidden=true;$('#iris').hidden=true;if(G){[G.S.tcx,G.S.tcy,G.S.trad]=home;G.S.cx=home[0];G.S.cy=home[1];G.S.rad=home[2]}vt=Math.max(vt,0);animateUI()}
 $('#skipintro').onclick=endIntro;
 
