@@ -428,7 +428,7 @@ const CAMS=[{yaw:0,pitch:.1,dist:26,ty:0,size:21,hole:1,hor:0,glow:0,gain:innerW
 let cur={...CAMS[0],fov:1,cy:0},from=null,tr=1;
 const narrow=()=>innerWidth<1100;
 function frame(i){const c=CAMS[i],W=innerWidth,H=innerHeight,base=Math.min(H,W*1.25);let w,h,y;
- if(i===0){const top=$('#main').offsetTop+($('#v-home').hidden?H*.6:$('.hero').offsetTop);const avail=Math.max(120,top-60);w=narrow()?W*1.45:W*.62;h=avail*1.7;y=60+avail*(narrow()?.58:.5)}
+ if(i===0){const top=$('#main').offsetTop+($('#v-home').hidden?H*.6:$('.hero').offsetTop);const avail=Math.max(120,top-60);w=narrow()?W*1.45:W*.62;h=avail*1.7;y=60+avail*(narrow()?.58:.5);if(narrow()&&H<=520){const a=Math.max(60,top-36);h=a*1.9;y=36+a*.5}}
  else if(i===4){w=W;h=H;y=narrow()?H*.86:H*.73}
  else if(narrow()){w=W*.95;h=H*.36;y=60+H*.17-Math.min($('#main').scrollTop,H*.5)}
  else{const col=$('#v-'+VIEWS[i]+' .col').getBoundingClientRect();w=(W-2*col.right)*.98;const up=$('#ans').hidden?0:$('#ans').offsetHeight;h=(H-230-up)*1.05;y=(H-130-up+72)/2}
