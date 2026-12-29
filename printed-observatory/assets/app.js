@@ -315,12 +315,12 @@ const dep=(T,P,F,S)=>rate(T,P,F)*0.3*S;
 function fmt(nm,suf){const pre=[[1,'nm'],[1e-3,'pm'],[1e-6,'fm'],[1e-9,'am']];for(const[k,u]of pre)if(nm>=k*0.9995)return[+(nm/k).toPrecision(3)+'',u+suf];return[nm.toExponential(1),'nm'+suf]}
 function fill(el){el.style.setProperty('--p',(el.value-el.min)/(el.max-el.min)*100+'%')}
 function fit(c){const r=c.getBoundingClientRect();if(!r.width)return null;const d=Math.min(devicePixelRatio||1,2);const w=Math.round(r.width*d),h=Math.round(r.height*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,r.width,r.height);return[x,r.width,r.height]}
-function chart(c,full){const f=fit(c);if(!f)return;const[x,w,h]=f;const L=full?44:4,B=full?18:4,T=6,R=8;
+function chart(c,full){const f=fit(c);if(!f)return;const[x,w,h]=f;const L=full?44:4,B=full?18:4,T=full?20:6,R=8;
  const lo=Math.log10(rate(300,M.P,M.F)),hi=Math.log10(rate(800,M.P,M.F));
  const X=t=>L+(t-300)/500*(w-L-R),Y=r=>T+(1-(Math.log10(r)-lo)/(hi-lo))*(h-T-B);
  x.font='500 10.5px "Geist Mono",monospace';x.fillStyle='#55575E';x.strokeStyle='rgba(18,19,22,.15)';x.lineWidth=1;
  if(full){for(let e=Math.ceil(lo/2)*2;e<=hi-0.6;e+=2){const y=Math.round(Y(10**e))+.5;x.beginPath();x.moveTo(L,y);x.lineTo(w-R,y);x.stroke();x.textAlign='right';x.fillText('1e'+e,L-6,y+4)}
-  x.textAlign='center';[300,400,500,600,700,800].forEach(t=>{x.textAlign=t===300?'left':t===800?'right':'center';x.fillText(t===800?'800 K':t,X(t),h-3)});x.textAlign='right';x.fillText('nm/s, log scale',w-R-4,h-B-6);x.textAlign='left'}
+  x.textAlign='center';[300,400,500,600,700,800].forEach(t=>{x.textAlign=t===300?'left':t===800?'right':'center';x.fillText(t===800?'800 K':t,X(t),h-3)});x.textAlign='left';x.fillText('nm/s, log scale',L,10)}
  x.beginPath();for(let t=300;t<=800;t+=10)x.lineTo(X(t),Y(rate(t,M.P,M.F)));x.strokeStyle='#121316';x.lineWidth=1.6;x.stroke();
  x.lineTo(X(800),h-B);x.lineTo(X(300),h-B);x.closePath();x.fillStyle='rgba(38,56,226,.10)';x.fill();
  const px=X(M.T),py=Y(rate(M.T,M.P,M.F));x.setLineDash([3,3]);x.strokeStyle='#2638E2';x.lineWidth=1;x.beginPath();x.moveTo(px,py);x.lineTo(px,h-B);x.stroke();x.setLineDash([]);
