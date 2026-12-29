@@ -562,7 +562,7 @@ if(ENG&&!RM&&!Q.has('skip')&&start==='home'){st.intro=true;B.classList.add('intr
 if(ENG){cv.addEventListener('webglcontextlost',e=>{e.preventDefault();endIntro();B.classList.add('nogl');lost=true})}
 addEventListener('resize',()=>{measure();if(ENG)ENG.resize();dirty=true});document.fonts.ready.then(()=>{measure();dirty=true});
 let lost=false,last=0,acc=0,nf=0,slow=0;
-function loop(now){requestAnimationFrame(loop);const dt=Math.min(.1,(now-last)/1000||.016);last=now;if(lost)return;
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.1,Math.max(0,(now-last)/1000)||.016);last=now;if(lost)return;
  const need=S&&(!st.paused||st.intro||dirty||tr<1);
  if(S&&st.paused&&tr<1){tr=.9999}
  step(dt,need);dirty=false;
