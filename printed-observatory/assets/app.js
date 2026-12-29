@@ -320,7 +320,7 @@ function chart(c,full){const f=fit(c);if(!f)return;const[x,w,h]=f;const L=full?4
  const X=t=>L+(t-300)/500*(w-L-R),Y=r=>T+(1-(Math.log10(r)-lo)/(hi-lo))*(h-T-B);
  x.font='500 10.5px "Geist Mono",monospace';x.fillStyle='#55575E';x.strokeStyle='rgba(18,19,22,.15)';x.lineWidth=1;
  if(full){for(let e=Math.ceil(lo/2)*2;e<=hi-0.6;e+=2){const y=Math.round(Y(10**e))+.5;x.beginPath();x.moveTo(L,y);x.lineTo(w-R,y);x.stroke();x.textAlign='right';x.fillText('1e'+e,L-6,y+4)}
-  x.textAlign='center';[300,400,500,600,700,800].forEach(t=>{x.textAlign=t===300?'left':t===800?'right':'center';x.fillText(t===800?'800 K':t,X(t),h-3)});x.textAlign='left';x.fillText('nm/s, log scale',L+8,T+10)}
+  x.textAlign='center';[300,400,500,600,700,800].forEach(t=>{x.textAlign=t===300?'left':t===800?'right':'center';x.fillText(t===800?'800 K':t,X(t),h-3)});x.textAlign='right';x.fillText('nm/s, log scale',w-R-4,h-B-6);x.textAlign='left'}
  x.beginPath();for(let t=300;t<=800;t+=10)x.lineTo(X(t),Y(rate(t,M.P,M.F)));x.strokeStyle='#121316';x.lineWidth=1.6;x.stroke();
  x.lineTo(X(800),h-B);x.lineTo(X(300),h-B);x.closePath();x.fillStyle='rgba(38,56,226,.10)';x.fill();
  const px=X(M.T),py=Y(rate(M.T,M.P,M.F));x.setLineDash([3,3]);x.strokeStyle='#2638E2';x.lineWidth=1;x.beginPath();x.moveTo(px,py);x.lineTo(px,h-B);x.stroke();x.setLineDash([]);
