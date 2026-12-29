@@ -12,13 +12,18 @@ function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,'#version 300 es\n
 function prog(v,f){const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));const u={};const n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name]=gl.getUniformLocation(p,a.name)}return {p,u}}
 const FSV='out vec2 vUv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);vUv=p;gl_Position=vec4(p*2.-1.,0,1);}';
 const OUT='vec4 enc(vec3 c){return vec4(c*'+ENC+',1.);}vec3 dec(vec4 c){return c.rgb/'+ENC+';}';
-const R0=26.0, NB=384, NP=256, NL=8, BMAX=22.0, PMAX=Math.PI*3;
-const bOf=v=>BMAX*Math.pow(v,1.6);
+const R0=26.0, NB=512, NP=256, NL=8, BMAX=22.0, PMAX=Math.PI*3;
+// Each gravity level has its own impact-parameter axis, dense at that level's critical curve,
+// so neighbouring texels and neighbouring levels always compare like rays with like.
+const BC=Math.sqrt(27/4), V0=.25, WC=.08, K1=Math.log(1+BC/WC)/V0;
+const bcOf=l=>BC*Math.max(l/(NL-1),.05);
+const k2Of=l=>Math.log(1+(BMAX-bcOf(l))/WC)/(1-V0);
+const bOf=(v,l)=>{const c=bcOf(l);return v<V0?c-WC*(Math.exp(K1*(V0-v))-1)*c/BC:c+WC*(Math.exp(k2Of(l)*(v-V0))-1)};
 const lut=new Float32Array(NB*NL*NP), esc=new Float32Array(NB*NL*2);
 for(let l=0;l<NL;l++){const g=l/(NL-1);
- for(let i=0;i<NB;i++){const b=Math.max(bOf((i+.5)/NB),0.02);
-  let u=1/R0; const s=b/R0; let du=u*Math.sqrt(1-s*s)/s; let phi=0, dead=false, pe=-1;
-  const dp=PMAX/(NP-1), sub=b<5?8:3, h=dp/sub;
+ for(let i=0;i<NB;i++){const b=Math.max(bOf((i+.5)/NB,l),0.01);
+  let u=1/R0; let du=Math.sqrt(Math.max(0,1/(b*b)-u*u*(1-g*u))); let phi=0, dead=false, pe=-1;
+  const dp=PMAX/(NP-1), sub=Math.abs(b-bcOf(l))<2.5?8:3, h=dp/sub;
   const acc=x=>-x+1.5*g*x*x;
   for(let j=0;j<NP;j++){
    lut[(l*NB+i)*NP+j]=dead?1.2:Math.max(u,0);
@@ -26,13 +31,14 @@ for(let l=0;l<NL;l++){const g=l/(NL-1);
     const k1u=du,k1d=acc(u),k2u=du+.5*h*k1d,k2d=acc(u+.5*h*k1u),k3u=du+.5*h*k2d,k3d=acc(u+.5*h*k2u),k4u=du+h*k3d,k4d=acc(u+h*k3u);
     const nu=u+h/6*(k1u+2*k2u+2*k3u+k4u); du+=h/6*(k1d+2*k2d+2*k3d+k4d);
     if(nu<=0){pe=phi+h*u/(u-nu);u=0}
-    else if(g>0&&nu>Math.max(1,1/(1.5*g)+.05)&&nu>0.99){dead=true}
-    else if(nu>20){dead=true}
+    else if(nu>1.2){dead=true}
     else u=nu; phi+=h;}
   }
   if(pe<0&&!dead&&du<0&&u>0){pe=phi+Math.atan(u/(-du))}
   esc[(l*NB+i)*2]=dead||pe<0?0:pe; esc[(l*NB+i)*2+1]=dead||pe<0?0:1;
- }}
+ }
+ let first=-1;for(let i=0;i<NB;i++)if(esc[(l*NB+i)*2+1]>0){first=i;break}
+ for(let i=0;i<first;i++)esc[(l*NB+i)*2]=esc[(l*NB+first)*2];}
 function tex(w,h,ifmt,fmt,type,data,wrap){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,ifmt,w,h,0,fmt,type,data);
 gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
 gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,wrap||gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,wrap||gl.CLAMP_TO_EDGE);return t}
@@ -41,18 +47,47 @@ const tLut=tex(NP,NB*NL,gl.R16F,gl.RED,gl.FLOAT,lut);
 const tEsc=tex(NB,NL,gl.RG16F,gl.RG,gl.FLOAT,esc);
 const NS=256,nd=new Uint8Array(NS*NS*4);for(let i=0;i<nd.length;i++)nd[i]=rnd()*255;
 const tN=tex(NS,NS,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,nd,gl.REPEAT);
+
+// Disk texture in polar coordinates. x spans exactly one revolution and every
+// octave has a whole number of cells per turn, so the pattern has no seam.
+const DW=1024,DH=1024;
+const bake=prog(FSV,`
+in vec2 vUv;out vec4 o;uniform sampler2D tN;
+float h2(vec2 c,float s){vec3 p=fract(vec3(c,s)*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
+float vn(float turn,float y,float per,float s){
+ vec2 p=vec2(turn*per,y);vec2 i=floor(p),t=p-i;t=t*t*(3.-2.*t);
+ float x0=mod(i.x,per),x1=mod(i.x+1.,per);
+ return mix(mix(h2(vec2(x0,i.y),s),h2(vec2(x1,i.y),s),t.x),mix(h2(vec2(x0,i.y+1.),s),h2(vec2(x1,i.y+1.),s),t.x),t.y);}
+float fbm(float a,float r,float s){return vn(a,r*1.3,16.,s)*.5+vn(a,r*5.,48.,s+1.)*.32+vn(a,r*13.,128.,s+2.)*.18;}
+void main(){float r=vUv.y*16.;
+ float rings=textureLod(tN,vec2(.3,r*3.1/256.),0.).a*.6+textureLod(tN,vec2(.7,r*9./256.),0.).r*.4;
+ float fine=.5+.5*sin(r*11.+rings*6.);
+ float fil=smoothstep(.25,.85,rings*.65+fine*.35);
+ o=vec4(fbm(vUv.x,r,3.),fbm(vUv.x,r,11.),fil*fil,1.);}`);
+const tD=tex(DW,DH,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,null,gl.REPEAT);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+{const fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tD,0);
+ gl.viewport(0,0,DW,DH);gl.useProgram(bake.p);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tN);gl.uniform1i(bake.u.tN,0);gl.drawArrays(gl.TRIANGLES,0,3);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.deleteFramebuffer(fb);gl.deleteProgram(bake.p);
+ gl.bindTexture(gl.TEXTURE_2D,tD);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+ const an=gl.getExtension('EXT_texture_filter_anisotropic');if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(4,gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));}
 const CAM='uniform vec3 uC,uR,uU,uF;uniform vec4 uP;uniform vec2 uRes;';
 const bg=prog(FSV,OUT+CAM+`
 in vec2 vUv;out vec4 o;
-uniform sampler2D tLut,tEsc,tN;
+uniform sampler2D tLut,tEsc,tN,tD;
 uniform float uT,uG,uHole,uDisk,uStars,uHor,uFlare,uGlow;
 uniform vec3 uGlowC;
 const float PI=3.14159265;
 vec3 h33(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.xxy+p.yxx)*p.zyx);}
-float lv;float bv;
-float U(float phi,float l){float x=(clamp(phi/(3.*PI),0.,1.)*255.+.5)/256.;float y=(l*384.+clamp(bv*384.,.5,383.5))/(384.*8.);return textureLod(tLut,vec2(x,y),0.).r;}
-float Ul(float phi){float l0=floor(lv),f=lv-l0;float a=U(phi,l0);if(f<.001)return a;return mix(a,U(phi,min(l0+1.,7.)),f);}
-vec2 E(float l){return textureLod(tEsc,vec2(clamp(bv,.5/384.,1.-.5/384.),(l+.5)/8.),0.).rg;}
+const float BC=2.598076;
+float lv;
+float cOf(float l){return BC*max(l/7.,.05);}
+float vOf(float b,float l){float c=cOf(l),x=b-c;
+ if(x<0.)return 0.250000-log(1.-x*BC/c/0.080000)/14.043309;
+ return 0.250000+log(1.+x/0.080000)*(1.-0.250000)/log(1.+(22.-c)/0.080000);}
+float U(float phi,float bv,float l){float x=(clamp(phi/(3.*PI),0.,1.)*255.+.5)/256.;float y=(l*512.+clamp(bv*512.,.5,511.5))/(512.*8.);return textureLod(tLut,vec2(x,y),0.).r;}
+float Ul(float phi,vec2 bv){float l0=floor(lv),f=lv-l0;float a=U(phi,bv.x,l0);if(f<.001)return a;return mix(a,U(phi,bv.y,min(l0+1.,7.)),f);}
+vec2 E(float l,float bv){return textureLod(tEsc,vec2(clamp(bv,.5/512.,1.-.5/512.),(l+.5)/8.),0.).rg;}
 float nz(vec2 p){return textureLod(tN,p/256.,0.).r;}
 float stars(vec3 d,float sc,float th){
  vec3 p=d*sc;vec3 c=floor(p);vec3 r=h33(c);
@@ -71,70 +106,94 @@ vec3 sky(vec3 d){
  neb=smoothstep(.4,.9,neb)*band;
  return vec3(s)*vec3(1.,.96,.92);
 }
-vec4 disk(vec3 p,vec3 rd){
+
+const float RI=2.200,RO=13.,RREF=2.7;
+vec3 E1;
+struct Ray{vec3 e2;float b,phi;vec2 bv;};
+Ray ray(vec3 d){Ray q;float cth=-dot(d,E1);vec3 pp=d+E1*cth;float sth=length(pp);q.e2=pp/max(sth,1e-6);q.b=26.*sth;float bb=min(q.b,21.9),l0=floor(lv);q.bv=vec2(vOf(bb,l0),0.);if(lv-l0>=.001)q.bv.y=vOf(bb,min(l0+1.,7.));q.phi=mod(atan(-E1.y,q.e2.y),PI);return q;}
+vec3 at(Ray q,float ph,float u){return (cos(ph)*E1+sin(ph)*q.e2)/u;}
+// offset on the disk plane to the same crossing of a neighbouring ray
+vec2 foot(Ray n,float ph){float pn=ph+mod(n.phi-ph+PI*.5,PI)-PI*.5;float u=clamp(Ul(pn,n.bv),.05,.6);return at(n,pn,u).xz;}
+vec4 disk(vec3 p,vec3 rd,vec2 fx,vec2 fy,float k,float ph){
  float r=length(p.xz);
- const float RI=2.7,RO=13.;
- if(r<RI-.3||r>RO)return vec4(0);
+ if(r>RO+1.)return vec4(0);
+ vec2 er=p.xz/r,et=vec2(-er.y,er.x);
+ vec2 gx=vec2(dot(fx,et)/r,dot(fx,er)),gy=vec2(dot(fy,et)/r,dot(fy,er));
+ float fr=max(length(vec2(gx.y,gy.y)),1e-4);
+ if(r<RI-.3-fr)return vec4(0);
  float a=atan(p.z,p.x);
  float om=3.5/pow(r,1.5);
  float per=16.;
  float t1=mod(uT,per),t2=mod(uT+per*.5,per);
  float w1=1.-abs(t1/per*2.-1.);
- float f=0.;
- for(int k=0;k<2;k++){
-  float tt=k==0?t1:t2;float ww=k==0?w1:1.-w1;
-  float an=(a+om*tt+r*.3)/(2.*PI)+float(k)*.37;
-  float n1=textureLod(tN,vec2(an*16./256.,r*1.3/256.),0.).r;
-  float n2=textureLod(tN,vec2(an*48./256.,r*5./256.),0.).g;
-  float n3=textureLod(tN,vec2(an*128./256.,r*13./256.),0.).b;
-  f+=ww*(n1*.5+n2*.32+n3*.18);
+ float f=0.,fil2=0.;
+ for(int i=0;i<2;i++){
+  float tt=i==0?t1:t2;float ww=i==0?w1:1.-w1;
+  float sh=om*tt+r*.3,dsh=(.3-1.5*om/r*tt);
+  vec2 uv=vec2((a+sh)/(2.*PI)+float(i)*.37,r/16.);
+  vec2 dx=vec2((gx.x+dsh*gx.y)/(2.*PI),gx.y/16.),dy=vec2((gy.x+dsh*gy.y)/(2.*PI),gy.y/16.);
+  vec3 s=textureGrad(tD,uv,dx,dy).rgb;
+  f+=ww*(i==0?s.r:s.g);fil2=s.b;
  }
- float rings=textureLod(tN,vec2(.3,r*3.1/256.),0.).a*.6+textureLod(tN,vec2(.7,r*9./256.),0.).r*.4;
- float fine=.5+.5*sin(r*11.+rings*6.);
- float fil=smoothstep(.25,.85,rings*.65+fine*.35);
- float x=(r-RI)/(RO-RI);
- float prof=smoothstep(RI-.25,RI+.35,r)*pow(RI/r,2.3)*(1.-smoothstep(.45,1.,x));
+ float x=(r-RREF)/(RO-RREF);
+ float w=max(.3,fr*.8);
+ float inner=smoothstep(RI-w,RI+w+.1,r);
+ float outer=1.-smoothstep(.45,1.,x);
+ float rr=max(r,RREF);float prof=inner*pow(RREF/rr,2.3)*mix(.55,1.,smoothstep(RI,RREF+.3,r))*outer;
  float dens=smoothstep(.3,.72,f);
- float ln=0.;for(int j=0;j<4;j++){float rj=3.6*pow(1.32,float(j));ln+=exp(-abs(r-rj)*22.)*(1.-.15*float(j));}
- float I=prof*(.12+1.5*dens*dens+1.0*fil*fil)*2.3+ln*.35*smoothstep(RI,RI+.5,r);
+ float I=prof*(.12+1.5*dens*dens+1.0*fil2)*2.3;
  vec3 v=normalize(vec3(p.z,0.,-p.x));
  float beta=min(.6,.75/sqrt(r));
  float dop=1./(1.-beta*dot(v,-rd)*.7);
  I*=pow(dop,2.4);
- float al=clamp(prof*(.5+1.4*dens)*1.5,0.,.92);
+ // optical depth: the body of the disk hides what lies behind it
+ float mu=max(abs(rd.y),.12);
+ float body=inner*(1.-smoothstep(.35,1.,x));
+ float tau=3.000*body*(.8+.5*dens)*(.35/mu+.4);
+ float al=min(1.-exp(-tau),.97);
+ float hk=mix(1.,.9*(1.-.7*smoothstep(5.,10.,r)),k)*(1.-smoothstep(1.8*PI,2.*PI,ph));
  vec3 col=mix(vec3(1.,.80,.60),vec3(1.,.97,.93),clamp(I*.6,0.,1.));
- return vec4(col*I,al);
+ return vec4(col*I*hk,al);
 }
 void main(){
  vec2 fc=gl_FragCoord.xy-uRes*.5-uP.yz;
  vec3 d=normalize(uF*uP.x+uR*fc.x+uU*fc.y);
  vec3 col=vec3(0);float tr=1.;vec3 sd=d;float skyK=1.,skyM=0.;
  if(uHole>.001){
-  vec3 e1=normalize(uC);float cth=-dot(d,e1);
+  E1=normalize(uC);float cth=-dot(d,E1);
   if(cth>0.){
-   vec3 pp=d+e1*cth;float sth=length(pp);vec3 e2=pp/max(sth,1e-6);
-   float b=26.*sth;
    lv=clamp(uG,0.,1.)*7.;
+   Ray q=ray(d);float b=q.b;
    if(b<21.5){
-    bv=pow(b/22.,1./1.6);
-    float phi=mod(atan(-e1.y,e2.y),PI);
-    for(int k=0;k<3;k++){
-     float ph=phi+float(k)*PI;if(ph>3.*PI-.05)break;
-     float u=Ul(ph);
-     if(u<.075||u>.45)continue;
-     vec3 p=(cos(ph)*e1+sin(ph)*e2)/u;
-     float u2=Ul(ph+.03);vec3 p2=(cos(ph+.03)*e1+sin(ph+.03)*e2)/max(u2,.02);
-     vec4 dc=disk(p,normalize(p2-p))*uDisk;
-     col+=tr*dc.rgb;tr*=1.-dc.a;
+    float px=26.*cth/uP.x;
+    if(uDisk>.001){
+     Ray nx=ray(normalize(uF*uP.x+uR*(fc.x+1.)+uU*fc.y)),ny=ray(normalize(uF*uP.x+uR*fc.x+uU*(fc.y+1.)));
+     for(int k=0;k<3;k++){
+      float ph=q.phi+float(k)*PI;if(ph>2.*PI||tr<.04||(k>0&&uG<.7))break;
+      float u=Ul(ph,q.bv);
+      if(u<.074||u>.56)continue;
+      vec3 p=at(q,ph,u);
+      float u2=Ul(ph+.03,q.bv);vec3 p2=at(q,ph+.03,clamp(u2,.02,.9));
+      vec2 fx=foot(nx,ph)-p.xz,fy=foot(ny,ph)-p.xz;
+      fx*=min(1.,3./max(length(fx),1e-5));fy*=min(1.,3./max(length(fy),1e-5));
+      // continuous weight: higher-order images are those seen after more than ~3/4 turn
+      float hi=smoothstep(.75*PI,1.05*PI,ph);
+      vec4 dc=disk(p,normalize(p2-p),fx,fy,hi,ph)*uDisk*(k==0?1.:smoothstep(.7,1.,uG));
+      col+=tr*dc.rgb;tr*=1.-dc.a;
+     }
     }
-    float l0=floor(lv),f=lv-l0;vec2 A=E(l0),B=E(min(l0+1.,7.));
+    float l0=floor(lv),f=lv-l0;vec2 A=E(l0,q.bv.x),B=E(min(l0+1.,7.),q.bv.y);
     float vis=mix(A.g,B.g,f);
     float pe=(A.g>.5&&B.g>.5)?mix(A.r,B.r,f):(A.g>.5?A.r:B.r);
-    vec3 ed=cos(pe)*e1+sin(pe)*e2;
+    float full=smoothstep(.97,1.,uG);
+    vis=mix(vis,smoothstep(BC-px,BC+px,b),full);
+    vec3 ed=cos(pe)*E1+sin(pe)*q.e2;
     float edge=smoothstep(14.,21.5,b);
-    sd=ed;skyK=mix(1.,smoothstep(.3,.7,vis),uHole)*(1.-.0*edge);skyM=max(edge,1.-uHole);
-    float ring=exp(-abs(b-2.62)*30.)*.8*smoothstep(.8,1.,uG);
-    col+=vec3(1.,.93,.84)*ring*uDisk*(.3+.7*tr);
+    float defl=pe-(PI-acos(clamp(cth,-1.,1.)));float ps=pe-.8*max(defl,0.);sd=cos(ps)*E1+sin(ps)*q.e2;skyK=mix(1.,vis,uHole)*mix(1.,smoothstep(BC+.3,BC+2.5,b),full);skyM=max(edge,1.-uHole);
+    float rw=max(.025,px*1.1);
+    float rx=(b-BC-rw*.6)/rw;
+    float ring=(exp(-rx*rx)*(.035/max(rw,.035))+.12*exp(-max(b-BC,0.)*7.)*step(BC-rw,b))*0.900*smoothstep(.8,1.,uG);
+    col+=vec3(1.,.93,.84)*ring*uDisk*tr;
    }
   }
  }
@@ -303,7 +362,7 @@ function bind(i,t,loc){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE
 function tgt(x){gl.bindFramebuffer(gl.FRAMEBUFFER,x?x.f:null);gl.viewport(0,0,x?x.w:cv.width,x?x.h:cv.height)}
 const tri=()=>gl.drawArrays(gl.TRIANGLES,0,3);
 function draw(){camera();gl.disable(gl.BLEND);tgt(F);
- let u=use(bg);setCam(u);bind(0,tLut,u.tLut);bind(1,tEsc,u.tEsc);bind(2,tN,u.tN);
+ let u=use(bg);setCam(u);bind(0,tLut,u.tLut);bind(1,tEsc,u.tEsc);bind(2,tN,u.tN);bind(3,tD,u.tD);
  const f1=(n,v)=>{if(u[n])gl.uniform1f(u[n],v)};
  f1('uT',S.t);f1('uG',S.g);f1('uHole',S.hole);f1('uDisk',S.disk);f1('uStars',S.stars);f1('uHor',S.hor);f1('uFlare',S.flare);f1('uGlow',S.glow);gl.uniform3fv(u.uGlowC,S.glowC);tri();
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
@@ -365,7 +424,7 @@ syncC();syncM();
 
 /* scene direction */
 const S=ENG&&ENG.S;
-const CAMS=[{yaw:0,pitch:.13,dist:26,ty:0,size:21,hole:1,hor:0,glow:0,gain:innerWidth<600?.45:1},{yaw:1.25,pitch:.32,dist:34,ty:.5,size:27,hole:0,hor:0,glow:.0,gain:1.15},{yaw:.4,pitch:.33,dist:30,ty:1.8,size:20,hole:0,hor:0,glow:.05,gain:1.1},{yaw:0,pitch:.8,dist:30,ty:0,size:21,hole:0,hor:0,glow:.12,gain:1.15},{yaw:0,pitch:.05,dist:26,ty:0,size:22,hole:0,hor:1,glow:0,gain:1}];
+const CAMS=[{yaw:0,pitch:.1,dist:26,ty:0,size:21,hole:1,hor:0,glow:0,gain:innerWidth<600?.45:1},{yaw:1.25,pitch:.32,dist:34,ty:.5,size:27,hole:0,hor:0,glow:.0,gain:1.15},{yaw:.4,pitch:.33,dist:30,ty:1.8,size:20,hole:0,hor:0,glow:.05,gain:1.1},{yaw:0,pitch:.8,dist:30,ty:0,size:21,hole:0,hor:0,glow:.12,gain:1.15},{yaw:0,pitch:.05,dist:26,ty:0,size:22,hole:0,hor:1,glow:0,gain:1}];
 let cur={...CAMS[0],fov:1,cy:0},from=null,tr=1;
 const narrow=()=>innerWidth<1100;
 function frame(i){const c=CAMS[i],W=innerWidth,H=innerHeight,base=Math.min(H,W*1.25);let w,h,y;
