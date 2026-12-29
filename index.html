@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>玄武 - Website prototypes</title>
+<meta name="description" content="Six website prototypes, each published at its own address.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0d0c'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23e6e8e6'%3E%E7%8E%84%3C/text%3E%3C/svg%3E">
+<style>
+  :root { color-scheme: dark; --bg:#0b0d0c; --fg:#e6e8e6; --muted:#9aa19c; --line:#232826; --accent:#4ff08a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans CJK JP", "Noto Sans JP", sans-serif; }
+  main { max-width: 880px; margin: 0 auto; padding: 72px 24px 64px; }
+  header { display: flex; align-items: baseline; gap: 16px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+  .mark { font-size: 28px; letter-spacing: .08em; }
+  h1 { font-size: 18px; font-weight: 500; margin: 0; color: var(--muted); }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li a { display: grid; grid-template-columns: 40px 1fr auto; grid-template-rows: auto auto; column-gap: 16px; padding: 20px 8px; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; transition: background .15s; }
+  li a:hover, li a:focus-visible { background: #121614; outline: none; }
+  li a:focus-visible { box-shadow: inset 2px 0 0 var(--accent); }
+  .num { grid-row: 1 / 3; font: 13px/1.8 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); }
+  .name { font-size: 18px; font-weight: 500; }
+  .ver { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); margin-left: 6px; }
+  .desc { grid-column: 2; color: var(--muted); font-size: 15px; }
+  .path { grid-column: 3; grid-row: 1 / 3; align-self: center; font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); }
+  li a:hover .path { color: var(--accent); }
+  footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 600px) {
+    main { padding-top: 40px; }
+    li a { grid-template-columns: 32px 1fr; }
+    .path { grid-column: 2; grid-row: 3; align-self: start; margin-top: 4px; }
+  }
+</style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="mark">玄武</span>
+      <h1>Website prototypes</h1>
+    </header>
+    <nav aria-label="Sites">
+    <ol>
+      <li>
+        <a href="deep-dive/">
+          <span class="num">01</span>
+          <span class="name">Deep Dive <span class="ver">v5.5</span></span>
+          <span class="desc">A dark green tunnel with a particle brain, floating windows and a terminal.</span>
+          <span class="path">/deep-dive/</span>
+        </a>
+      </li>
+      <li>
+        <a href="printed-observatory/">
+          <span class="num">02</span>
+          <span class="name">Printed Observatory</span>
+          <span class="desc">A scientific atlas in two inks, built around a 3D armillary sphere drawn as a line engraving.</span>
+          <span class="path">/printed-observatory/</span>
+        </a>
+      </li>
+      <li>
+        <a href="field-kit/">
+          <span class="num">03</span>
+          <span class="name">Field Kit</span>
+          <span class="desc">An equipment catalog and service manual around a modular 3D compute unit that reassembles for each section.</span>
+          <span class="path">/field-kit/</span>
+        </a>
+      </li>
+      <li>
+        <a href="amber-court/">
+          <span class="num">04</span>
+          <span class="name">Amber Court</span>
+          <span class="desc">A calm, cinematic court of amber dust around a concrete monolith split into two halves.</span>
+          <span class="path">/amber-court/</span>
+        </a>
+      </li>
+      <li>
+        <a href="accretion/">
+          <span class="num">05</span>
+          <span class="name">Accretion</span>
+          <span class="desc">A black cosmic site where a field of stars gathers into a lensed accretion disk, navigated by asking a question.</span>
+          <span class="path">/accretion/</span>
+        </a>
+      </li>
+      <li>
+        <a href="yellow-room/">
+          <span class="num">06</span>
+          <span class="name">Yellow Room</span>
+          <span class="desc">A continuous zoom through a chip factory, from a cleanroom aisle down to a single transistor.</span>
+          <span class="path">/yellow-room/</span>
+        </a>
+      </li>
+    </ol>
+    </nav>
+    <footer>Six prototypes. Each one is a separate static site.</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>玄武</title><meta name="description" content="Independent study of superintelligence, AI agents, physics and engineering, with a live semiconductor process model."><meta name="theme-color" content="#160C06"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23160C06'/%3E%3Cpath d='M8 4h7v24H8zM17 4h7v24h-7z' fill='%23E8943A'/%3E%3C/svg%3E"><link rel="stylesheet" href="assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a>
+<div id="stage" aria-hidden="true"><canvas id="gl"></canvas><canvas id="dust"></canvas><div id="scrim"></div></div>
+<header class="top">
+ <a class="brand" href="#arrival" lang="ja" aria-label="玄武, arrival">玄武</a>
+ <nav aria-label="Sections">
+  <a href="#arrival" data-v="arrival"><b>01</b>Arrival</a><a href="#process" data-v="process"><b>02</b>Process</a><a href="#study" data-v="study"><b>03</b>Study</a><a href="#contact" data-v="contact"><b>04</b>Contact</a>
+ </nav>
+ <div class="social">
+  <a href="https://x.com/AdamXMars" target="_blank" rel="noopener noreferrer" aria-label="X"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a><a href="https://github.com/Adam-Xsi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a href="https://steamcommunity.com/id/AdamXMars/" target="_blank" rel="noopener noreferrer" aria-label="Steam"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg></a>
+ </div>
+</header>
+<button id="skipintro" class="btn" hidden>Skip intro</button>
+<main id="main">
+<section class="view" id="arrival" aria-labelledby="h-arrival">
+ <div class="col">
+  <div class="hero" data-in>
+   <h1 id="h-arrival" tabindex="-1"><span class="mark" lang="ja">玄武</span><span class="lede">I study superintelligence and build models to understand it.</span></h1>
+   <a class="btn solid" href="#process">Run the process model <span aria-hidden="true">→</span></a>
+  </div>
+  <article class="panel about" data-in>
+   <figure class="frame"><img src="assets/logo.png" width="400" height="400" alt="Black and white anime profile portrait"></figure>
+   <div><h2 class="label">About</h2><p>I work on AI agents, physics and engineering. I learn in public and share the code and notes as I go.</p></div>
+  </article>
+ </div>
+ <div class="col end">
+  <article class="panel preview" data-in>
+   <h2 class="label">Process Simulator</h2>
+   <p class="read"><span class="live" data-o="rate">0.26</span> <small data-o="rateu">pm/s</small></p>
+   <p class="muted">Etch rate from my semiconductor model at <span data-o="T">673 K</span>.</p>
+   <a class="link" href="#process">Open controls <span aria-hidden="true">→</span></a>
+  </article>
+ </div>
+</section>
+
+<section class="view" id="process" aria-labelledby="h-process" hidden>
+ <div class="col">
+  <article class="panel" data-in>
+   <p class="label">Live model</p>
+   <h2 id="h-process" tabindex="-1">Process Simulator</h2>
+   <p class="muted">A Python model of etching and deposition in chip manufacturing. These controls use the equations from the repository.</p>
+   <div class="sl"><label for="T">Temperature</label><output for="T" id="o-T"></output><input type="range" id="T" min="300" max="800" step="1" value="673"></div><div class="sl"><label for="P">Pressure</label><output for="P" id="o-P"></output><input type="range" id="P" min="10" max="200" step="1" value="50"></div><div class="sl"><label for="F">Gas flow</label><output for="F" id="o-F"></output><input type="range" id="F" min="10" max="300" step="1" value="100"></div><div class="sl"><label for="S">Time</label><output for="S" id="o-S"></output><input type="range" id="S" min="10" max="300" step="1" value="60"></div>
+   <div class="row"><a class="btn solid" href="https://github.com/Adam-Xsi/process-simulator" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>View code</a><button class="btn" id="reset">Reset</button></div>
+  </article>
+ </div>
+ <div class="col">
+  <article class="panel" data-in>
+   <h3 class="label">Readings</h3>
+   <div class="reads"><div><p class="cap">Etch rate</p><p class="read"><span class="live" data-o="rate"></span> <small data-o="rateu"></small></p></div><div><p class="cap">Deposited film</p><p class="read"><span data-o="film"></span> <small data-o="filmu"></small></p></div></div>
+   <div class="screen"><canvas id="chart" role="img" aria-label="Chart of etch rate against temperature"></canvas></div>
+   <p class="note"><span class="mono">r = 0.02 × flow × exp(−0.5&nbsp;eV&nbsp;/&nbsp;kT) × √(P&nbsp;/&nbsp;100)</span><br>Deposition runs at 30% of this rate. A simplified single-step model; the discs in the scene are illustrative.</p>
+  </article>
+  <article class="panel list" data-in>
+   <h3 class="label">More work</h3>
+   <a href="https://adam-xsi.github.io/XUANWU/" target="_blank" rel="noopener noreferrer"><span><strong>Multi-Display Environment</strong><em>An experimental site laid out as several displays.</em></span><i aria-hidden="true">↗</i></a>
+   <a href="https://github.com/Adam-Xsi?tab=repositories" target="_blank" rel="noopener noreferrer"><span><strong>Other projects</strong><em>All public repositories on GitHub.</em></span><i aria-hidden="true">↗</i></a>
+  </article>
+ </div>
+</section>
+
+<section class="view" id="study" aria-labelledby="h-study" hidden>
+ <div class="col">
+  <article class="panel" data-in>
+   <p class="label">Fields</p>
+   <h2 id="h-study" tabindex="-1">What I study</h2>
+   <ol class="fields"><li><button aria-expanded="true" aria-controls="f0"><b>01</b>Superintelligence</button><p id="f0">Whether machines could exceed human ability across most tasks, and how progress toward that could be measured.</p></li><li><button aria-expanded="false" aria-controls="f1"><b>02</b>AI agents</button><p id="f1" hidden>Programs that perceive their environment, choose actions and carry them out toward a goal.</p></li><li><button aria-expanded="false" aria-controls="f2"><b>03</b>Physics</button><p id="f2" hidden>The physical limits on computation, energy use and the materials chips are made from.</p></li><li><button aria-expanded="false" aria-controls="f3"><b>04</b>Engineering</button><p id="f3" hidden>Writing models as code that other people can run, inspect and improve.</p></li><li><button aria-expanded="false" aria-controls="f4"><b>05</b>Science and the future</button><p id="f4" hidden>How scientific and technical change could reshape industry and society.</p></li></ol>
+  </article>
+ </div>
+ <div class="col">
+  <article class="panel" data-in>
+   <h3 class="label">Why haze reddens sunlight</h3>
+   <p class="muted">Particles remove blue light from a direct beam faster than red. The same extinction law, <span class="mono">T = exp(−τ)</span>, governs the fog in this scene.</p>
+   <div class="screen"><canvas id="spec" role="img" aria-label="Chart of transmitted light against wavelength"></canvas></div>
+   <div class="swatch"><i id="sw"></i><p><span class="cap">Direct light left at 550 nm</span><span class="mono live" id="o-tr"></span></p></div>
+   <div class="sl"><label for="tau">Optical depth τ</label><output for="tau" id="o-tau"></output><input type="range" id="tau" min="0" max="4" step="0.05" value="1.5"></div><div class="sl"><label for="alp">Exponent α</label><output for="alp" id="o-alp"></output><input type="range" id="alp" min="0" max="4" step="0.1" value="1.3"></div>
+   <p class="note"><span class="mono">τ(λ) = τ × (λ / 550 nm)<sup>−α</sup></span>. α is 4 for air molecules and lower for aerosols. A teaching model; the scene's color is art-directed.</p>
+  </article>
+ </div>
+</section>
+
+<section class="view" id="contact" aria-labelledby="h-contact" hidden>
+ <div class="col end">
+  <article class="panel list" data-in>
+   <h2 id="h-contact" tabindex="-1">Contact</h2>
+   <p class="muted">Corrections, papers and engineering questions are welcome.</p>
+   <a href="https://x.com/AdamXMars" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg><span><strong>X</strong><em>Notes and messages</em></span><i aria-hidden="true">↗</i></a>
+   <a href="https://github.com/Adam-Xsi" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span><strong>GitHub</strong><em>Source code</em></span><i aria-hidden="true">↗</i></a>
+   <a href="https://steamcommunity.com/id/AdamXMars/" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg><span><strong>Steam</strong><em>Games</em></span><i aria-hidden="true">↗</i></a>
+  </article>
+ </div>
+ <div class="col end">
+  <article class="panel" data-in>
+   <h3 class="label">About this scene</h3>
+   <p><span lang="ja" class="kj">玄武</span> is the guardian of the north in East Asian astronomy. The gap in the monolith lies on the north-south axis. Cold light marks live readings.</p>
+   <p class="note">Rendered live in WebGL. Typefaces: Jost, Michroma, IBM Plex Mono and Noto Serif CJK JP (SIL Open Font License). Brand icons from Simple Icons (CC0); trademarks belong to their owners.</p>
+  </article>
+ </div>
+</section>
+</main>
+<footer class="foot"><span id="where" class="label"></span><button id="pause" class="quiet" aria-pressed="false">Pause motion</button></footer>
+<noscript><style>.view[hidden]{display:grid!important}html,body{overflow:auto!important;height:auto!important}.view{position:relative!important;min-height:100vh}.sl,.screen,#pause,#reset{display:none}</style></noscript><script src="assets/app.js"></script></body></html>
