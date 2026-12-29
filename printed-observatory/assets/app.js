@@ -304,7 +304,7 @@ const {clamp,ease,eout,seg}=GLX;
 const glc=$('#gl'),ov=$('#ov'),ox=ov.getContext('2d');
 let G=null;try{G=GLX.create(glc)}catch(e){G=null}
 if(!G)document.documentElement.classList.add('nogl');
-glc.addEventListener('webglcontextlost',e=>{e.preventDefault();G=null;document.documentElement.classList.add('nogl');ov.style.display='none'});
+glc.addEventListener('webglcontextlost',e=>{e.preventDefault();G=null;document.documentElement.classList.add('nogl');ov.style.display='none';endIntro();vt=9;animateUI()});
 const desk=matchMedia('(min-width:1100px) and (min-height:640px)');
 let view='index',vt=0,clock=0,intro=true,quality=1,cw=1,ch=1,dirty=true;
 
