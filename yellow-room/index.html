@@ -129,12 +129,12 @@ body.nogl #tools .acts,body.nogl #marks{display:none}
  <div class="out"><div><span class="cap">Etch rate</span><b id="rate"></b></div><div><span class="cap">Deposited film</span><b id="thick"></b></div></div>
  <svg id="plot" viewBox="0 0 340 64" preserveAspectRatio="none" role="img" aria-label="Etch rate against temperature from 300 to 800 K"><path id="area"/><path id="curve"/><line id="mark" y1="0" y2="64"/></svg>
  <div class="axis cap"><span>300 K</span><span>Etch rate by temperature</span><span>800 K</span></div>
- <label class="sl"><span>Temperature</span><output id="o-T"></output><input type="range" id="T" min="300" max="800" step="1" value="673"></label><label class="sl"><span>Pressure</span><output id="o-P"></output><input type="range" id="P" min="10" max="200" step="1" value="50"></label><label class="sl"><span>Gas flow</span><output id="o-F"></output><input type="range" id="F" min="10" max="300" step="1" value="100"></label><label class="sl"><span>Time</span><output id="o-S"></output><input type="range" id="S" min="10" max="300" step="1" value="60"></label>
+ <label class="sl" for="T"><span>Temperature</span><output id="o-T"></output><input type="range" id="T" min="300" max="800" step="1" value="673"></label><label class="sl" for="P"><span>Pressure</span><output id="o-P"></output><input type="range" id="P" min="10" max="200" step="1" value="50"></label><label class="sl" for="F"><span>Gas flow</span><output id="o-F"></output><input type="range" id="F" min="10" max="300" step="1" value="100"></label><label class="sl" for="S"><span>Time</span><output id="o-S"></output><input type="range" id="S" min="10" max="300" step="1" value="60"></label>
  <div class="solve"><label for="target">Target film, pm</label><input id="target" type="number" min="0.1" max="1000" step="0.1" value="10"><button class="btn sm2" id="solve">Find temperature</button></div>
  <p class="sm" id="solved" role="status">The scan line on the wafer moves faster as the etch rate rises.</p>
  <a class="more" href="https://github.com/Adam-Xsi/process-simulator" target="_blank" rel="noopener noreferrer">Source on GitHub <span class="arr" aria-hidden="true">↗</span></a></div>
  <div class="pn"><p class="cap">Separate model - oxide color</p>
- <label class="sl"><span>SiO2 thickness</span><output id="o-O"></output><input type="range" id="O" min="0" max="700" step="5" value="320"></label><div id="strip"></div>
+ <label class="sl" for="O"><span>SiO2 thickness</span><output id="o-O"></output><input type="range" id="O" min="0" max="700" step="5" value="320"></label><div id="strip"></div>
  <p class="sm">Computed thin-film interference. The simulator's picometer films are too thin to show color.</p></div>
 </section>
 <section id="die" data-i="2" aria-labelledby="h2" hidden>
@@ -150,7 +150,7 @@ body.nogl #tools .acts,body.nogl #marks{display:none}
  <a class="fld" data-l="4" href="https://adam-xsi.github.io/XUANWU/" target="_blank" rel="noopener noreferrer"><span class="n">M4</span><span><b>Multi-Display Environment <span class="arr" aria-hidden="true">↗</span></b><span>An earlier personal site laid out as several displays.</span></span></a>
  <a class="fld" data-l="3" href="https://github.com/Adam-Xsi?tab=repositories" target="_blank" rel="noopener noreferrer"><span class="n">M3</span><span><b>All repositories <span class="arr" aria-hidden="true">↗</span></b><span>Everything else I have published on GitHub.</span></span></a>
  </div></div>
- <div class="pn"><label class="sl"><span>Separate layers</span><output id="o-X"></output><input type="range" id="X" min="0" max="100" step="1" value="45"></label><p class="sm">Illustrative stack. Real wiring gets finer closer to the transistors.</p></div>
+ <div class="pn"><label class="sl" for="X"><span>Separate layers</span><output id="o-X"></output><input type="range" id="X" min="0" max="100" step="1" value="45"></label><p class="sm">Illustrative stack. Real wiring gets finer closer to the transistors.</p></div>
 </section>
 <section id="transistor" data-i="4" aria-labelledby="h4" hidden>
  <div class="pn"><p class="cap">05 Transistor - Contact</p><h2 id="h4" class="big">Every AI model runs on switches like this</h2>
