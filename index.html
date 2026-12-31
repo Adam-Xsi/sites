@@ -4,93 +4,279 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>玄武 - Website prototypes</title>
-<meta name="description" content="Six website prototypes, each published at its own address."><meta property="og:type" content="website"><meta property="og:title" content="玄武 - Website prototypes"><meta property="og:description" content="Six website prototypes, each published at its own address."><meta property="og:url" content="https://adam-xsi.github.io/sites/"><meta property="og:image" content="https://adam-xsi.github.io/sites/og/deep-dive.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0d0c'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23e6e8e6'%3E%E7%8E%84%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Six website prototypes by 玄武. Each prototype will keep improving, and new sites will be added.">
+<meta name="theme-color" content="#002FA7">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="玄武">
+<meta property="og:title" content="玄武 - Website prototypes">
+<meta property="og:description" content="Six website prototypes by 玄武. Each prototype will keep improving, and new sites will be added.">
+<meta property="og:url" content="https://adam-xsi.github.io/sites/">
+<meta property="og:image" content="https://adam-xsi.github.io/sites/og/deep-dive.jpg">
+<meta property="og:image:alt" content="Deep Dive website prototype with a green particle brain">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="玄武 - Website prototypes">
+<meta name="twitter:description" content="Six website prototypes by 玄武. Each prototype will keep improving, and new sites will be added.">
+<meta name="twitter:image" content="https://adam-xsi.github.io/sites/og/deep-dive.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23002FA7'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23FFE17D'%3E%E7%8E%84%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="index-assets/fonts/geist.woff" as="font" type="font/woff" crossorigin>
 <style>
-  :root { color-scheme: dark; --bg:#0b0d0c; --fg:#e6e8e6; --muted:#9aa19c; --line:#232826; --accent:#4ff08a; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans CJK JP", "Noto Sans JP", sans-serif; }
-  main { max-width: 880px; margin: 0 auto; padding: 72px 24px 64px; }
-  header { display: flex; align-items: baseline; gap: 16px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
-  .mark { font-size: 28px; letter-spacing: .08em; }
-  h1 { font-size: 18px; font-weight: 500; margin: 0; color: var(--muted); }
-  ol { list-style: none; margin: 0; padding: 0; }
-  li a { display: grid; grid-template-columns: 40px 1fr auto; grid-template-rows: auto auto; column-gap: 16px; padding: 20px 8px; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; transition: background .15s; }
-  li a:hover, li a:focus-visible { background: #121614; outline: none; }
-  li a:focus-visible { box-shadow: inset 2px 0 0 var(--accent); }
-  .num { grid-row: 1 / 3; font: 13px/1.8 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); }
-  .name { font-size: 18px; font-weight: 500; }
-  .ver { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); margin-left: 6px; }
-  .desc { grid-column: 2; color: var(--muted); font-size: 15px; }
-  .path { grid-column: 3; grid-row: 1 / 3; align-self: center; font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); }
-  li a:hover .path { color: var(--accent); }
-  footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
-  @media (max-width: 600px) {
-    main { padding-top: 40px; }
-    li a { grid-template-columns: 32px 1fr; }
-    .path { grid-column: 2; grid-row: 3; align-self: start; margin-top: 4px; }
-  }
+@font-face { font-family: Geist; src: url("index-assets/fonts/geist.woff") format("woff"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("index-assets/fonts/geist-mono.woff") format("woff"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Noto CJK"; src: url("index-assets/fonts/noto-cjk-jp.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+:root {
+  --bg: #002FA7;
+  --surface: #002583;
+  --text: #FFFFFF;
+  --muted: #DCE6FF;
+  --accent: #FFE17D;
+  --line: rgba(220, 230, 255, .42);
+  --sans: Geist, Arial, sans-serif;
+  --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  --cjk: "Noto CJK", "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
+  --pad: clamp(40px, 3.9vw, 64px);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+h1, h2, p, ol { margin: 0; }
+ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+::selection { background: var(--accent); color: var(--bg); }
+.wrap { width: 100%; max-width: 1600px; margin-inline: auto; padding-inline: var(--pad); }
+.skip { position: absolute; top: -100px; left: 16px; z-index: 10; padding: 12px 16px; background: var(--accent); color: var(--bg); }
+.skip:focus { top: 12px; }
+.k { font-family: var(--cjk); font-weight: 700; }
+.label, .card-top, .version, .footer { font-family: var(--mono); font-size: 12px; line-height: 1.4; letter-spacing: .055em; text-transform: uppercase; }
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { min-height: 72px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: 24px; line-height: 1; letter-spacing: .03em; }
+.brand::before { content: ""; width: 12px; height: 12px; background: var(--accent); flex: none; }
+.nav { display: flex; align-items: center; gap: 8px 32px; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; gap: 6px; font-size: 14px; font-weight: 500; }
+.nav a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 6px; }
+.hero { padding-block: 56px 48px; }
+.hero-meta { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }
+.kicker { display: flex; align-items: center; gap: 10px; color: var(--accent); }
+h1 { font-size: clamp(88px, 13.1vw, 210px); line-height: .88; font-weight: 700; letter-spacing: -.06em; margin-left: -.045em; white-space: nowrap; }
+h1 span { color: var(--accent); }
+.intro { margin-top: 32px; }
+.subline { color: var(--accent); font-size: clamp(20px, 1.85vw, 28px); line-height: 1.3; letter-spacing: -.02em; max-width: 60em; text-wrap: balance; }
+.catalog { border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid > li { min-width: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.card { display: flex; flex-direction: column; height: 100%; padding: 12px; transition: background-color .18s ease; }
+.card:focus-visible { outline-offset: -4px; position: relative; z-index: 1; }
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; margin-bottom: 12px; font-size: 11px; }
+.num { color: var(--accent); }
+.tag { flex: none; padding: 4px 7px; background: var(--accent); color: var(--bg); font-weight: 500; font-size: 10px; line-height: 1; letter-spacing: .06em; }
+.preview { overflow: hidden; border: 1px solid var(--line); background: var(--surface); aspect-ratio: 16 / 10; }
+.preview img { width: 100%; height: 100%; object-fit: contain; }
+.card-body { padding: 20px 4px 10px; }
+.card-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+h2 { font-size: clamp(26px, 2.15vw, 34px); font-weight: 600; line-height: 1.1; letter-spacing: -.035em; min-width: 0; }
+.version { display: inline-block; font-size: 11px; font-weight: 400; letter-spacing: .02em; color: var(--muted); vertical-align: middle; margin-left: 6px; }
+.arrow { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line); font: 20px/1 var(--sans); transition: background-color .18s ease, color .18s ease, border-color .18s ease; }
+.card-body p { color: var(--muted); font-size: 16px; line-height: 1.5; text-wrap: pretty; max-width: 44ch; }
+.status { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px; background: var(--accent); color: var(--bg); padding: 16px 20px; }
+.status strong { display: flex; align-items: center; gap: 12px; font-weight: 500; }
+.status strong::before { content: ""; width: 8px; height: 8px; background: var(--bg); }
+.status a { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; text-decoration: underline; text-underline-offset: 5px; }
+.status a:focus-visible { outline-color: var(--bg); }
+.status a:hover { text-decoration-thickness: 2px; }
+.footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 24px 28px; }
+.footer .k { font-size: 20px; letter-spacing: .02em; }
+.signature { display: flex; align-items: center; gap: 12px; }
+.footer a { min-height: 44px; display: inline-flex; align-items: center; }
+.footer a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 5px; }
+@media (hover: hover) {
+  .card:hover { background: var(--surface); }
+  .card:hover h2 { color: var(--accent); }
+  .card:hover .arrow { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .card:hover .preview { border-color: var(--accent); }
+}
+@media (min-width: 760px) and (max-width: 1099px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  h2 { font-size: 28px; }
+}
+@media (max-width: 759px) {
+  :root { --pad: 20px; }
+  .top .wrap { min-height: 60px; gap: 12px; }
+  .brand { font-size: 21px; gap: 10px; }
+  .brand::before { width: 10px; height: 10px; }
+  .nav { gap: 20px; }
+  .nav a { font-size: 13px; }
+  .hero { padding-block: 32px 32px; }
+  .hero-meta { margin-bottom: 20px; }
+  h1 { font-size: clamp(54px, 18.2vw, 120px); white-space: normal; line-height: .86; letter-spacing: -.06em; }
+  h1 br { display: inline; }
+  .intro { margin-top: 24px; }
+  .subline { font-size: 19px; line-height: 1.35; letter-spacing: -.015em; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .card { padding: 10px; }
+  .card-body { padding: 18px 4px 10px; }
+  h2 { font-size: 28px; }
+  .status { min-height: 52px; gap: 8px; padding: 8px 12px; font-size: 10px; letter-spacing: .02em; }
+  .status strong { gap: 8px; }
+  .status a { min-height: 36px; }
+  .footer { flex-direction: column; align-items: flex-start; gap: 8px; padding-block: 20px; }
+}
+@media (min-width: 760px) {
+  h1 br { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
 </style>
 </head>
 <body>
-  <main>
-    <header>
-      <span class="mark">玄武</span>
-      <h1>Website prototypes</h1>
-    </header>
-    <nav aria-label="Sites">
-    <ol>
-      <li>
-        <a href="deep-dive/">
-          <span class="num">01</span>
-          <span class="name">Deep Dive <span class="ver">v5.5</span></span>
-          <span class="desc">A dark green tunnel with a particle brain, floating windows and a terminal.</span>
-          <span class="path">/deep-dive/</span>
-        </a>
-      </li>
-      <li>
-        <a href="printed-observatory/">
-          <span class="num">02</span>
-          <span class="name">Printed Observatory</span>
-          <span class="desc">A scientific atlas in two inks, built around a 3D armillary sphere drawn as a line engraving.</span>
-          <span class="path">/printed-observatory/</span>
-        </a>
-      </li>
-      <li>
-        <a href="field-kit/">
-          <span class="num">03</span>
-          <span class="name">Field Kit</span>
-          <span class="desc">An equipment catalog and service manual around a modular 3D compute unit that reassembles for each section.</span>
-          <span class="path">/field-kit/</span>
-        </a>
-      </li>
-      <li>
-        <a href="amber-court/">
-          <span class="num">04</span>
-          <span class="name">Amber Court</span>
-          <span class="desc">A calm, cinematic court of amber dust around a concrete monolith split into two halves.</span>
-          <span class="path">/amber-court/</span>
-        </a>
-      </li>
-      <li>
-        <a href="accretion/">
-          <span class="num">05</span>
-          <span class="name">Accretion</span>
-          <span class="desc">A black cosmic site where a field of stars gathers into a lensed accretion disk, navigated by asking a question.</span>
-          <span class="path">/accretion/</span>
-        </a>
-      </li>
-      <li>
-        <a href="yellow-room/">
-          <span class="num">06</span>
-          <span class="name">Yellow Room</span>
-          <span class="desc">A continuous zoom through a chip factory, from a cleanroom aisle down to a single transistor.</span>
-          <span class="path">/yellow-room/</span>
-        </a>
-      </li>
-    </ol>
+<a class="skip" href="#prototypes">Skip to prototypes</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="玄武, home"><span class="k" lang="ja">玄武</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/#/projects">Projects</a>
+      <a href="https://github.com/Adam-Xsi">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
-    <footer>Six prototypes. Each one is a separate static site.</footer>
-  </main>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <div class="hero-meta">
+      <p class="label kicker">Prototypes · Built in public</p>
+    </div>
+    <h1 id="title">Site <br>prototypes<span>.</span></h1>
+    <div class="intro">
+      <p class="subline">Design concepts in progress. Each one will keep improving, and new sites will be added.</p>
+    </div>
+  </section>
+  <section id="prototypes" aria-label="All prototypes" tabindex="-1">
+    <div class="status label">
+      <strong>6 prototypes · more coming</strong>
+      <a href="https://github.com/Adam-Xsi/sites">Source on GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+    <nav aria-label="Sites">
+      <ol class="grid catalog">
+        <li>
+          <a class="card" href="deep-dive/">
+            <div class="card-top">
+              <span><span class="num">01</span> / deep-dive</span>
+              <span class="tag">Prototype</span>
+            </div>
+            <div class="preview">
+              <img src="index-assets/previews/deep-dive-960.webp" srcset="index-assets/previews/deep-dive-960.webp 960w, index-assets/previews/deep-dive-1440.webp 1440w" sizes="(max-width: 759px) calc(100vw - 40px), (max-width: 1099px) calc((100vw - 80px) / 2), (max-width: 1600px) calc((100vw - 112px) / 3), 496px" width="960" height="600" alt="Deep Dive: a green particle brain between floating windows in a dark tunnel" loading="eager" decoding="async">
+            </div>
+            <div class="card-body">
+              <div class="card-heading">
+                <h2>Deep Dive <span class="version">v5.5</span></h2>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </div>
+              <p>A dark green tunnel with a particle brain, floating windows and a terminal.</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="printed-observatory/">
+            <div class="card-top">
+              <span><span class="num">02</span> / printed-observatory</span>
+              <span class="tag">Prototype</span>
+            </div>
+            <div class="preview">
+              <img src="index-assets/previews/printed-observatory-960.webp" srcset="index-assets/previews/printed-observatory-960.webp 960w, index-assets/previews/printed-observatory-1440.webp 1440w" sizes="(max-width: 759px) calc(100vw - 40px), (max-width: 1099px) calc((100vw - 80px) / 2), (max-width: 1600px) calc((100vw - 112px) / 3), 496px" width="960" height="600" alt="Printed Observatory: an engraved armillary sphere on a light atlas page" loading="eager" decoding="async">
+            </div>
+            <div class="card-body">
+              <div class="card-heading">
+                <h2>Printed Observatory</h2>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </div>
+              <p>A two-ink scientific atlas around a 3D armillary sphere drawn as a line engraving.</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="field-kit/">
+            <div class="card-top">
+              <span><span class="num">03</span> / field-kit</span>
+              <span class="tag">Prototype</span>
+            </div>
+            <div class="preview">
+              <img src="index-assets/previews/field-kit-960.webp" srcset="index-assets/previews/field-kit-960.webp 960w, index-assets/previews/field-kit-1440.webp 1440w" sizes="(max-width: 759px) calc(100vw - 40px), (max-width: 1099px) calc((100vw - 80px) / 2), (max-width: 1600px) calc((100vw - 112px) / 3), 496px" width="960" height="600" alt="Field Kit: a modular 3D compute unit on a bright green page" loading="eager" decoding="async">
+            </div>
+            <div class="card-body">
+              <div class="card-heading">
+                <h2>Field Kit</h2>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </div>
+              <p>An equipment catalog built around a five-module 3D compute unit.</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="amber-court/">
+            <div class="card-top">
+              <span><span class="num">04</span> / amber-court</span>
+              <span class="tag">Prototype</span>
+            </div>
+            <div class="preview">
+              <img src="index-assets/previews/amber-court-960.webp" srcset="index-assets/previews/amber-court-960.webp 960w, index-assets/previews/amber-court-1440.webp 1440w" sizes="(max-width: 759px) calc(100vw - 40px), (max-width: 1099px) calc((100vw - 80px) / 2), (max-width: 1600px) calc((100vw - 112px) / 3), 496px" width="960" height="600" alt="Amber Court: two concrete halves of a monolith in an amber-colored court" loading="lazy" decoding="async">
+            </div>
+            <div class="card-body">
+              <div class="card-heading">
+                <h2>Amber Court</h2>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </div>
+              <p>A split concrete monolith stands in a court filled with amber light.</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="accretion/">
+            <div class="card-top">
+              <span><span class="num">05</span> / accretion</span>
+              <span class="tag">Prototype</span>
+            </div>
+            <div class="preview">
+              <img src="index-assets/previews/accretion-960.webp" srcset="index-assets/previews/accretion-960.webp 960w, index-assets/previews/accretion-1440.webp 1440w" sizes="(max-width: 759px) calc(100vw - 40px), (max-width: 1099px) calc((100vw - 80px) / 2), (max-width: 1600px) calc((100vw - 112px) / 3), 496px" width="960" height="600" alt="Accretion: a black hole surrounded by a bright accretion disk, above a question field" loading="lazy" decoding="async">
+            </div>
+            <div class="card-body">
+              <div class="card-heading">
+                <h2>Accretion</h2>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </div>
+              <p>A black hole and its accretion disk, with navigation by asking a question.</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="yellow-room/">
+            <div class="card-top">
+              <span><span class="num">06</span> / yellow-room</span>
+              <span class="tag">Prototype</span>
+            </div>
+            <div class="preview">
+              <img src="index-assets/previews/yellow-room-960.webp" srcset="index-assets/previews/yellow-room-960.webp 960w, index-assets/previews/yellow-room-1440.webp 1440w" sizes="(max-width: 759px) calc(100vw - 40px), (max-width: 1099px) calc((100vw - 80px) / 2), (max-width: 1600px) calc((100vw - 112px) / 3), 496px" width="960" height="600" alt="Yellow Room: a yellow chip-factory cleanroom aisle beside an introductory panel" loading="lazy" decoding="async">
+            </div>
+            <div class="card-body">
+              <div class="card-heading">
+                <h2>Yellow Room</h2>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </div>
+              <p>A continuous zoom from a chip factory down to a single transistor.</p>
+            </div>
+          </a>
+        </li>
+      </ol>
+    </nav>
+  </section>
+  <footer class="footer">
+    <div class="signature"><span class="k" lang="ja">玄武</span><span>AI/SI &amp; modeling engineer</span></div>
+    <a href="/">← Back to home</a>
+  </footer>
+</main>
 </body>
 </html>
